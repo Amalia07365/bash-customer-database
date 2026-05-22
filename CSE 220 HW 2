@@ -1,0 +1,67 @@
+#!/bin/bash
+log_file="Customers.txt"
+#Header Displays title and list
+print_header() {
+        echo "----------------------------------------"
+        echo "CUSTOMER FINANCIAL DATABASE SYSTEM"
+        echo "----------------------------------------"
+}
+#To run the code above
+print_header
+#Intialize a variable to control the loop
+choice=""
+#Create a While loop that displays options and requires user input
+#----------------------------------------------------------------
+while [ "$choice" != "3" ]
+do
+        echo "1) Add new customer"
+        echo "2) View all customers"
+        echo "3) Exit"
+        echo "Enter Choice:"
+#Read and store the user's choice
+read choice
+#----------------------------------
+#If the user inputs 1 
+if [ "$choice" == "1" ]; then
+#Enter, read, and save credentials
+        echo "Enter Customer ID:"
+        read Cust_ID
+        echo "Enter Customer Name:"
+        read Cust_Name
+        echo "Enter Email Address:"
+        read Em_Addr
+        echo "Enter Total Assests (dollar value):"
+        read Tot_Assets
+        echo "Enter Total Liabilities (dollar value):"
+        read Tot_Liab
+        echo "" | tee -a Customers.txt
+#Compute and print the customer net worth
+        diff=$((Tot_Assets - Tot_Liab))
+        echo "Net Worth Calculated: $diff" | tee -a Customers.txt
+	echo "$Cust_ID | $Cust_Name | $Em_Addr | $diff" | tee -a Customers.txt
+        echo "Customer record saved successfully" | tee -a Customers.txt
+#-------------------------------------------------------------------
+#If the user inputs 2
+elif [ "$choice" == "2" ]; then
+#Print Information
+        echo "Customer Financial Records"
+        echo "--------------------------------------------------------"
+        echo "ID       | Name          | Email           | Net Worth"
+        echo "--------------------------------------------------------"
+        
+#Create an if statement to print the contents of the file
+	if [ -s Customers.txt ]; then 
+		cat Customers.txt
+	else
+		echo "No Records Found."
+	fi 
+#---------------------------------------------------------------------
+#If the user inputs 3
+elif [ "$choice" == "3" ]; then
+        echo "Exiting Customer Financial Database System. Goodbye."
+	echo "" | tee -a Customers.txt
+fi
+done
+
+
+
